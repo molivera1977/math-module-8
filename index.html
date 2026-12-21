@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=083f0fcb" />
+  <link rel="stylesheet" href="style.css?v=e1cbe660" />
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -110,6 +110,7 @@
 
       <!-- PRE-WARM-UP (form Z) · STEP 1 — WARM-UP (form W) · STEP 2 — PRACTICE A (form P) · STEP 3 — PRACTICE B (form A) · STEP 4 — REVIEW (form B) · STEP 5 — THE TEST (form T; Teacher-PIN retake = form U) -->
       <div id="form-select-section" class="hidden">
+        <button type="button" id="howto-again" class="howto-again" onclick="app.howtoOpen()">▶ Watch How It Works<span class="howto-again-sub"> (the video)</span></button>
         <p id="loading-work-note" class="loading-work-note">⏳ Looking for your work…</p>
 
         <!-- Warm-Up (Marcos 10/15) — watch a worked example (must hear it), then step by step, then 12 easier questions -->
@@ -118,7 +119,7 @@
           <div class="start-grid">
             <button class="start-btn warm-up-btn" id="btn-form-W" onclick="app.attemptStart('W')">🔥 Warm-Up<span class="form-btn-sub">watch, then try · 9 questions · 💡 hints</span></button>
           </div>
-          <p class="form-note">Start here. Watch and listen. Then try it one step at a time. Get <strong>7 of 9</strong> right to open the Practice.</p>
+          <p class="form-note">Start here. Watch and listen. Then try it one step at a time. <span class="student-only">Get <strong>7 of 9</strong> right to open the Practice.</span></p>
         </div>
 
         <!-- Practice — in order, a hint on every question (read aloud by itself); as many tries as they like -->
@@ -127,7 +128,7 @@
           <div class="start-grid">
             <button class="start-btn practice-a-btn" id="btn-form-P" onclick="app.attemptStart('P')">🌱 Practice<span class="form-btn-sub">20 questions · 💡 hints read to you</span></button>
           </div>
-          <p class="form-note">The same kinds of questions as the test. Every hint is read to you. Get <strong>14 of 20</strong> right to open the Review.</p>
+          <p class="form-note">The same kinds of questions as the test. Every hint is read to you. <span class="student-only">Get <strong>14 of 20</strong> right to open the Review.</span></p>
         </div>
 
         <!-- Review — no hints, no word help; two times, then Teacher PIN -->
@@ -136,7 +137,7 @@
           <div class="start-grid">
             <button class="start-btn review-btn" id="btn-form-B" onclick="app.attemptStart('B')">📘 Review<span class="form-btn-sub">20 questions · no hints · 2 tries</span></button>
           </div>
-          <p class="form-note">No hints this time. Get <strong>14 of 20</strong> right to open the Test.</p>
+          <p class="form-note">No hints this time. <span class="student-only">Get <strong>14 of 20</strong> right to open the Test.</span></p>
         </div>
 
         <!-- Not taken yet → start the test -->
@@ -224,90 +225,13 @@
   ══════════════════════════════════════════ -->
   <div id="directions-screen" class="hidden">
     <h2 style="text-align:center;color:var(--primary);margin-top:0;margin-bottom:20px;">📋 How It Works</h2>
-
-    <div class="dir-section login-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">👤 Sign In</h3>
-      </div>
-      <p class="dir-text">Pick your name. Type your student number. Tap Sign In. Guest students also type their first name.</p>
-    </div>
-
-    <div class="dir-section paper-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">✏️ Get Paper and a Pencil</h3>
-      </div>
-      <p class="dir-text">Do the work on paper. Start with the ones. Then pick your answer.</p>
-    </div>
-
-    <div class="dir-section warm-up-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">🔥 Step 1 — Warm-Up</h3>
-      </div>
-      <p class="dir-text">Watch and listen first. Then answer 9 questions. Get 7 of 9 right to open the Practice.</p>
-    </div>
-
-    <div class="dir-section practice-a-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">🌱 Step 2 — Practice</h3>
-      </div>
-      <p class="dir-text">20 questions like the test, each with a hint. Get 14 of 20 right to open the Review.</p>
-    </div>
-
-    <div class="dir-section form-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">📘 Step 3 — Review</h3>
-      </div>
-      <p class="dir-text">20 questions. No hints. You can take the Review two times. Get 14 of 20 right to open the Test.</p>
-    </div>
-
-    <div class="dir-section attempts-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">🔒 Step 4 — The Test</h3>
-      </div>
-      <p class="dir-text">20 questions. No hints. You take the Test one time, so do your best.</p>
-    </div>
-
-    <div class="dir-section listen-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">👂 If You Miss One</h3>
-      </div>
-      <p class="dir-text">Tap Listen and hear the help to the end. Then tap Next.</p>
-    </div>
-
-    <div class="dir-section words-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">📖 Word Help</h3>
-      </div>
-      <p class="dir-text">Tap a word button to see what the word means.</p>
-    </div>
-
-    <div class="dir-section read-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">⏱️ Timers</h3>
-      </div>
-      <p class="dir-text">The answer choices lock for 12 seconds while you read. After you pick, wait 8 seconds. There is no time limit.</p>
-    </div>
-
-    <!-- 15s instruction lock bar -->
-    <div style="background:#f3e8ff;border:2px solid #9b59b6;border-radius:10px;padding:8px 16px;
-                margin-bottom:14px;display:flex;align-items:center;gap:12px;
-                font-size:0.93rem;font-weight:bold;color:#6c3483;">
-      <span>📜 Read all directions — button unlocks in</span>
-      <div style="flex:1;height:8px;background:#e8d5f5;border-radius:4px;overflow:hidden;">
-        <div id="instruct-fill" style="height:100%;background:#9b59b6;width:100%;border-radius:4px;transition:width 0.25s linear;"></div>
-      </div>
-      <span id="instruct-count" style="min-width:28px;text-align:right;font-size:1rem;">15</span><span>s</span>
-    </div>
-    <button id="ready-btn" class="ready-btn" onclick="app.showLogin()">⏳ Read the directions above first…</button>
+    <!-- Marcos 12/11: "Im thinking of getting rid of the directions page in exchange for a short video. The directions get
+         ignored" → "go with it". A short video made from this site's real screens, in Ava: one for students, one for
+         guests (howto/). script.js HOW IT WORKS picks it, plays it, and opens the button when it ends; after that this
+         page is skipped and ▶ Watch How It Works on the menu plays it again. -->
+    <video id="howto-video" class="howto-video" playsinline preload="auto" controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+    <p id="howto-wait" class="howto-wait">▶ Watch the video to the end. Then the button opens.</p>
+    <button id="ready-btn" class="ready-btn" onclick="app.showLogin()">⏳ Watch the video first…</button>
   </div>
 
   <!-- ══════════════════════════════════════════
@@ -513,6 +437,13 @@
   <button type="button" id="teach-back" onclick="app.backToTeacher()">← Teacher screen</button>
 </div>
 
+<!-- ▶ Watch How It Works, again (from the menu): the same video in a pop-up (script.js HOW IT WORKS) -->
+<div id="howto-modal" class="howto-modal hidden" role="dialog" aria-modal="true" aria-label="How It Works video">
+  <div class="howto-modal-box">
+    <video id="howto-replay" class="howto-video" playsinline preload="none" controls controlslist="nodownload" disablepictureinpicture></video>
+    <button type="button" id="howto-close" class="howto-close" onclick="app.howtoClose()">✕ Close the video<span class="howto-again-sub"> · back to the menu</span></button>
+  </div>
+</div>
 <script src="share.js?v=5292bf8e"></script>
 <script src="form-label.js?v=02d43623"></script>
 <!-- the recorded voice = Ava (Marcos 11/13: "let's use Ava"): every line the site can say, made ahead (site-tests mm5-kokoro.spec.js
@@ -538,6 +469,6 @@
      kokoro-voice.js (video.js stops a video when the site speaks), before script.js (which uses them). -->
 <script src="data/videos.js?v=b3f76f48"></script>
 <script src="video.js?v=fd275369"></script>
-<script src="script.js?v=09d26e60"></script>
+<script src="script.js?v=c543a817"></script>
 </body>
 </html>

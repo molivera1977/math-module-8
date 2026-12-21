@@ -1117,3 +1117,19 @@ h1 { font-weight: 800; letter-spacing: 0.3px; }
 /* the why, as short numbered steps (Marcos 12/6: step by step, never a paragraph) */
 .why-steps { clear: left; margin: 6px 0 0; padding-left: 1.7em; text-align: left; }
 .why-steps li { margin: 3px 0; }
+
+/* 📋 How It Works = a short video (Marcos 12/11, script.js HOW IT WORKS) */
+.howto-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin: 0 auto 12px; border-radius: 14px;
+  background: #3b1173; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+.howto-wait { text-align: center; font-weight: 700; color: var(--primary-dark); margin: 0 0 12px; font-size: 1.02rem; }
+.howto-again { display: block; margin: 0 auto 14px; background: #fff; color: var(--primary-dark); border: 2px solid var(--primary);
+  border-radius: 999px; padding: 8px 20px; font: inherit; font-weight: 800; cursor: pointer; }
+.howto-again:hover { background: var(--mint, #eaf4f1); }
+.howto-again-sub { font-weight: 600; opacity: 0.8; }
+.howto-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0,0,0,0.72); }
+.howto-modal.hidden { display: none !important; }
+.howto-modal-box { width: min(960px, 100%); }
+.howto-modal-box .howto-video { margin-bottom: 12px; }
+.howto-close { display: block; margin: 0 auto; background: #fff; color: #333; border: none; border-radius: 12px; padding: 12px 22px;
+  font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
