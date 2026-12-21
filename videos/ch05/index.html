@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the mistake · Math Module 8</title>
+<link rel="stylesheet" href="../lib/engine.css?v=fa68c4a8">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js?v=d6885892"></script>
+<script src="../lib/mm8.js?v=42f057a6"></script>
+<script src="../lib/embed.js?v=3bc13d2d"></script>
+<script src="audio/en/timings.js?v=d3de0609"></script>
+<script>
+'use strict';
+/* Lesson 8.6 and the Bonus Lesson: his two slips. "a regrouped number not added" (the red box is empty) and "a missing 0"
+   (the blue row). Two kids, the same problem, so there is one right answer. Check the ones row (red), then the tens row (blue).
+     19 × 36 · right: 114, 570, 684 · Sam: 64, 570, 634 · Kim: 114, 57, 171 */
+const CHAPTER = { number: 5, title: 'Find the mistake', minutes: 1.1, language: 'en' };
+const FX = 1130;
+const kid = (p, name, r1, r2, total, red, t0) => {
+  dText(p, name, 420, 95, t0, { size: 48, fill: INK, weight: 700 });
+  const v = dWork(p, 19, 36, 500, 350, t0, { size: 100, col: 94, rows: 2, places: 3 });
+  v.circ(0, t0); v.circ(1, t0); v.boxes(t0);
+  if (red) v.carry('red', red, t0 + .1);
+  v.carry('blue', 2, t0 + .1);
+  v.n1 = v.num(0, r1, t0 + .1); v.n2 = v.num(1, r2, t0 + .1); v.plus(t0);
+  v.sum(total, t0 + .1, { fill: INK, ring: false });
+  v.noTotal = t => dSlash(p, v.cx(1), v.ry(1) + 40 + 106 - 35, 94 * 3 - 20, 80, t);           // the wrong total goes too
+  // a soft yellow band behind the row being checked
+  v.band = (k, t, u) => { const r = mk('rect', { x: v.cx(2) - 46, y: v.ry(k) - 84, width: 94 * 3 + 22, height: 100, rx: 18, fill: '#ffe9a3' }, p); p.insertBefore(r, p.firstChild); put(r, { o: 0 }); show(r, t, .35); if (u) hide(r, u, .35); };
+  return v;
+};
+
+const BEATS = [
+  ['intro', 'Find the mistake', titleBeat('Lesson 8.6', 'Find the mistake', 'Check one row at a time.')],
+
+  ['box', 'Check the ones row', (m) => {
+    const p = panel(0);
+    const v = kid(p, 'Sam’s work', '64', '570', '634', null, .3);
+    const h = dText(p, 'This work has one mistake.', FX, 95, m('one'), { size: 48, fill: BLUE, weight: 700 });
+    v.band(0, m('row', -.2));
+    // "Six times nine is fifty-four. Put the five in the red box."
+    const f = dFact(p, [['6 × 9', m('o1')], [' = ', m('e1')], ['54', m('e1'), PEN_RED]], FX - 60, 250, { size: 80 });
+    dNudge(v.bot[0], m('o1')); dNudge(v.top[0], m('o1', .5));
+    dNudge(v.n1[1], m('four'));                                                        // "Write the four." — Sam did
+    const bx = mk('rect', { x: 1360, y: 186, width: 78, height: 78, rx: 8, fill: '#ffffff', 'fill-opacity': .55, stroke: PEN_RED, 'stroke-width': 4, 'stroke-dasharray': '9 7' }, p);
+    put(bx, { o: 0 }); show(bx, m('b'), .35);
+    dTravel(p, '5', [...f.digit(2, 0)], [1399, 249], m('five', .1), { size: 66, fromSize: 80, fill: PEN_RED });
+    // "Look. Sam's box is empty."
+    dPill(p, v.carryAt('red')[0], v.boxY.red, 104, 78, m('em'), WRONG, { width: 7 });
+    // "Six times one is six. Add the five. That is eleven."
+    dFact(p, [['6 × 1', m('m')], [' = ', m('e2')], ['6', m('e2')]], FX - 60, 378, { size: 80 });
+    dFact(p, [['6', m('ad')], [' + 5', m('d5'), PEN_RED], [' = ', m('e3')], ['11', m('e3'), PEN_RED]], FX - 60, 506, { size: 80 });
+    dNudge(v.bot[0], m('m')); dNudge(v.top[1], m('m', .5));
+    const g = dGood(p, ['19 × 6 = ', { t: '114', fill: PEN_RED }], FX - 40, 640, m('r'), m('e4', .9), { size: 80 });
+    dLater(g, [1], m('e4'));
+    const [sx, sy, sw] = v.rowMid(0, 2);
+    dSlash(p, sx, sy, sw, 84, m('x', .5));
+    v.noTotal(m('n', .4));
+    dNote(p, 'The regrouped number', FX - 40, 755, m('n'));
+    dNote(p, 'was not added.', FX - 40, 812, m('n', .9));
+  }, { minDur: 28.4 }],
+
+  ['zero', 'Check the tens row', (m) => {
+    const p = panel(0);
+    const v = kid(p, 'Kim’s work', '114', '57', '171', 5, .2);
+    v.band(0, m('o'), m('t'));
+    dTick(p, v.cx(0) + 100, v.ry(0) - 34, m('ok'));
+    v.band(1, m('row', -.2));
+    dFact(p, [['Write ', m('z'), PEN_BLUE], ['0', m('z0', -.05), PEN_BLUE], [' first.', m('z0', .45), PEN_BLUE]], FX, 250, { size: 80 });
+    dNudge(v.bot[1], m('row', .2));
+    // "Look. Kim left out the zero." — the place where the 0 goes
+    const [zx, zy] = v.at(1, 0);
+    dNote(p, '← The 0 goes here.', zx + 74, zy - 14, m('lo'), { anchor: 'start', size: 42 });
+    dNote(p, 'The 0 was left out.', FX, 380, m('lz', -.4), { size: 50 });
+    const g = dGood(p, ['19 × 30 = ', { t: '570', fill: PEN_BLUE }], FX - 20, 505, m('r'), m('e1', 1), { size: 76 });
+    dLater(g, [1], m('e1'));
+    const b = dBad(p, ['19 × 30 = ', { t: '57', fill: WRONG }], FX - 20, 635, m('not'), { size: 76 });
+    dSlash(p, b.row[1]._px, 635 - 27, b.row[1]._w + 24, 78, m('x', .5));
+    v.noTotal(m('x', .9));
+  }, { minDur: 17.6 }],
+
+  ['fix', 'Fix it, then add', (m) => {
+    const p = panel(0);
+    // Kim's rows: the 57 moves over and its 0 drops in; then the board's word, "Right"
+    const who = dText(p, 'Kim’s work', 420, 95, .1, { size: 48, fill: INK, weight: 700 });
+    hide(who, m('a', -.3), .3); dText(p, 'Right', 420, 95, m('a'), { size: 48, fill: TEAL, weight: 800 });
+    const v = dWork(p, 19, 36, 500, 350, .1, { size: 100, col: 94, rows: 2, places: 3 });
+    v.circ(0, .1); v.circ(1, .1); v.boxes(.1); v.carry('red', 5, .1); v.carry('blue', 2, .1);
+    v.num(0, '114', .1);
+    v.num(1, '57', .1).forEach((e, j) => tw(e, { x: v.cx(2 - j) }, m('f', .7), .5));
+    v.digit(1, 0, '0', m('f', 1.0), [v.cx(0), v.ry(1) - 150, 100]);
+    dStepLine(p, 1, ['Fix the wrong row.'], 830, 250, m('f'), { size: 56 });
+    dStepLine(p, 2, ['Then add.'], 830, 380, m('a'), { size: 56 });
+    v.plus(m('a'));
+    v.sum('684', m('e'));
+    const l = dLine(p, [{ t: '114', fill: PEN_RED }, ' + ', { t: '570', fill: PEN_BLUE }, ' = ', { t: '684', fill: TEAL }], FX, 580, m('sum'), { size: 84, card: TEAL_BG });
+    dLater(l, [1, 2], m('s2', -.1)); dLater(l, [3, 4], m('e'));
+  }, { minDur: 10.2 }],
+
+  ['wrap', 'Remember', rememberBeat([['Ones row: look in the box.', 'w1'], ['Tens row: look for the 0. Look in the box.', 'w2'], ['Then check the adding.', 'w3']], [ROW_RED, ROW_BLUE, ROW_TEAL])],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word problems · Math Module 8</title>
+<link rel="stylesheet" href="../lib/engine.css?v=fa68c4a8">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js?v=d6885892"></script>
+<script src="../lib/mm8.js?v=42f057a6"></script>
+<script src="../lib/embed.js?v=3bc13d2d"></script>
+<script src="audio/en/timings.js?v=12a33460"></script>
+<script>
+'use strict';
+/* Lesson 8.7: two multiplications, then add. His story words (Module 5, Lesson 5.7): "Underline the question.",
+   numbered steps, the unit beside the answer. Each kind keeps its color all the way.
+     3 shelves of 18 toy cars, 4 shelves of 25 toy trucks · 54 + 100 = 154.  The trap: adding all the numbers (50). */
+const CHAPTER = { number: 6, title: 'Word problems', minutes: 1, language: 'en' };
+const PUR = GROUP[2], TRK = '#1d4fd8', PUR_BG = GROUP_BG[2], TRK_BG = '#dfe8ff';   // the cars purple, the trucks blue
+const TIMES = [1.39, 1.6, 2.04, 2.31, 2.61, 3.05, 3.25, 3.66, 3.9, 4.4, 4.75, 5.12, 5.67, 5.93, 6.53, 6.73, 7.72, 7.98, 8.25, 8.59, 8.71, 8.9, 9.0, 9.81];                   // when Ava says each word of the story
+
+// the story, one line for each kind, each word as Ava says it; the numbers bold in their kind's color
+const story = (p, lines, times, tU) => {
+  const size = 60, lead = 86, x = 200, y = 330, g = G(p, { o: 0 });
+  show(g, .3, .5);
+  mk('rect', { x: x - 50, y: y - 90, width: 1300, height: lines.length * lead + 60, rx: 30, fill: BLUE_BG, stroke: '#b9cbf0', 'stroke-width': 3 }, g);
+  let n = 0;
+  lines.forEach(([text, col, bold], k) => {
+    let cx = x; const yy = y + k * lead;
+    text.split(' ').forEach(wd => {
+      const b = bold.includes(wd.replace(/[.?]/, '')), wt = b ? 700 : 500;
+      ctx2d.font = `${wt} ${size}px ${FONT_STORY}`;
+      const e = T(g, wd, { x: cx, y: yy, size, font: FONT_STORY, weight: wt, fill: b ? col : INK, o: 0 });
+      show(e, times[n++], .3);
+      cx += ctx2d.measureText(wd).width + size * .3;
+    });
+    if (k === lines.length - 1) { const u = path(g, `M${x} ${yy + 14}H${cx - size * .3}`, { stroke: PEN_RED, 'stroke-width': 6, fill: 'none' }, { d: 0 }); draw(u, tU, .7); }
+  });
+  return { g, c: { x: x - 50, y: y - 90, width: 1300 } };
+};
+// n rows of toys on shelves: each row's dots, with its shelf line under it
+const shelves = (p, rows, n, x, y, t0, step, fill, edge, bg) => {
+  const gap = 23, lead = 40, r = mk('rect', { x: x - 18, y: y - 24, width: n * gap + 18, height: rows * lead + 14, rx: 16, fill: bg }, p);
+  put(r, { o: 0 }); show(r, t0 - .1, .4);
+  for (let k = 0; k < rows; k++) {
+    const yy = y + k * lead, l = path(p, `M${x - 8} ${yy + 15}H${x + n * gap - 8}`, { stroke: '#8a6d4b', 'stroke-width': 5, fill: 'none' }, { d: 0 });
+    draw(l, t0 + k * step, .3);
+    for (let i = 0; i < n; i++) { const d = G(p, { x: x + i * gap + 4, y: yy, o: 0, s: .4 }); mk('circle', { cx: 0, cy: 0, r: 9.5, fill, stroke: edge, 'stroke-width': 2 }, d); tw(d, { o: 1, s: 1 }, t0 + k * step + i * .02, .3, back); }
+  }
+};
+
+const BEATS = [
+  ['intro', 'Word problems', titleBeat('Lesson 8.7', 'Word problems', 'Two kinds of things? Multiply two times. Then add.')],
+
+  ['story', 'Read along', (m) => {
+    const p = panel(0);
+    S.story = story(p, [['A store has 3 shelves of 18 toy cars', PUR, ['3', '18', 'cars']],
+      ['and 4 shelves of 25 toy trucks.', TRK, ['4', '25', 'trucks']], ['How many toys are there in all?', INK, []]], TIMES, m('qq'));
+  }],
+
+  ['steps', 'Multiply, then add', (m) => {
+    const p = S.panel, s = S.story, k = .7, SX = 750, TX = SX + 59;
+    tw(s.g, { x: (1600 - s.c.width * k) / 2 - s.c.x * k, y: 20 - s.c.y * k, s: k }, .1, .8);
+    const kind = (n, label, y, rows, each, tS, tK, tSh, tM, tE, ans, unit, tU, col, bg, edge, yy) => {
+      dBadge(p, n, SX, y - 18, tS, { r: 26 });
+      dText(p, label, TX, y, tK, { size: 52, fill: INK, anchor: 'start' });
+      shelves(p, rows, each, 90, yy, tSh, .3, col === PUR ? PUR : '#5b8def', edge, bg);
+      const l = dLine(p, [`${rows} × ${each}`, ' = ', ans, ' ' + unit].map(t => ({ t, fill: col })), TX, y + 84, tM, { size: 68, anchor: 'start' });
+      dLater(l, [1, 2], tE); dLater(l, [3], tU);
+      return l;
+    };
+    const a = kind(1, 'Multiply the first kind:', 330, 3, 18, m('s1'), m('k1'), m('sh1'), m('m1'), m('e1'), '54', 'cars', m('u1', -.1), PUR, PUR_BG, '#6b21a8', 330);
+    const b = kind(2, 'Multiply the second kind:', 505, 4, 25, m('s2'), m('k2'), m('sh2'), m('m2'), m('e2'), '100', 'trucks', m('u2', -.1), TRK, TRK_BG, '#1b3f9c', 505);
+    dBadge(p, 3, SX, 680 - 18, m('s3'), { r: 26 });
+    const t = dLine(p, ['Then add: ', { t: '54', fill: PUR }, ' + ', { t: '100', fill: TRK }, ' = ', { t: '154', fill: TEAL }], TX, 680, m('k3'), { size: 58, anchor: 'start' });
+    dLater(t, [1], m('a')); dLater(t, [2, 3], m('a2', -.1)); dLater(t, [4, 5], m('e3'));
+    dNudge(a.row[2], m('a', .1)); dNudge(b.row[2], m('a2', .1));
+    const ans = dLine(p, [{ t: '154', fill: TEAL }, { t: ' toys', fill: TEAL }], TX + 24, 815, m('n1', -.3), { size: 78, anchor: 'start', card: TEAL_BG });
+    dLater(ans, [1], m('toys'));
+  }, { minDur: 28 }],
+
+  ['mistake', 'Watch out', (m) => {
+    const p = panel(0);
+    dWatchOut(p, .3);
+    dText(p, 'Multiply each kind first.', 800, 200, m('w'), { size: 52, fill: INK, weight: 700 });
+    dLine(p, [{ t: '3 × 18 = 54', fill: PUR }], 500, 320, m('w', .8), { size: 68 });
+    dLine(p, [{ t: '4 × 25 = 100', fill: TRK }], 1100, 320, m('w', 1.2), { size: 68 });
+    dNote(p, 'Do not add all the numbers.', 800, 440, m('not'));
+    const bad = dBad(p, ['3 + 18 + 4 + 25', ' = ', { t: '50', fill: WRONG }], 800, 560, m('not', .5), { size: 72 });
+    dLater(bad, [1, 2], m('no'));
+    dSlash(p, bad.row[2]._px, 560 - 26, bad.row[2]._w + 24, 74, m('x', .4));
+    const g = dGood(p, [{ t: '54', fill: PUR }, ' + ', { t: '100', fill: TRK }, ' = ', { t: '154', fill: TEAL }], 800, 730, m('right'), m('e', 1), { size: 80 });
+    dLater(g, [3, 4], m('e'));
+  }, { minDur: 11.6 }],
+
+  ['wrap', 'Remember', rememberBeat([['Underline the question.', 'w1'], ['Multiply each kind.', 'w2'], ['Then add.', 'w3']])],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

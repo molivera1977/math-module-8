@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break apart · Math Module 8</title>
+<link rel="stylesheet" href="../lib/engine.css?v=fa68c4a8">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js?v=d6885892"></script>
+<script src="../lib/mm8.js?v=42f057a6"></script>
+<script src="../lib/embed.js?v=3bc13d2d"></script>
+<script src="audio/en/timings.js?v=fd9f6a6e"></script>
+<script>
+'use strict';
+/* Lesson 8.1: break apart one number, multiply both parts by the ten, add. The zeros his way (8.3 board, "Tens times
+   tens"): cover the zeros, do the fact, put the zeros back.
+     26 × 30 = (20 × 30) + (6 × 30) · 600 + 180 · 780.  The traps: 2 for 20; the 6 not multiplied by 30. */
+const CHAPTER = { number: 2, title: 'Break apart', minutes: 1, language: 'en' };
+const CT = GROUP[0], CO = '#12803a';           // the 20's part blue, the 6's part green, all the way down
+
+const BEATS = [
+  ['intro', 'Break apart', titleBeat('Lesson 8.1', 'Break apart', 'Multiply both parts. Then add.')],
+
+  ['steps', 'Break apart', (m) => {
+    const p = panel(0);
+    const top = dLine(p, ['26', ' × 30'], 800, 160, .3, { size: 100, card: BLUE_BG });
+    dNudge(top.row[0], m('ba', .7));
+    dStepLine(p, 1, ['Break apart 26.'], 130, 340, m('s1'), { size: 50 });
+    // 26 opens into 20 and 6
+    const n = dLine(p, [{ t: '20', fill: CT }, ' + ', { t: '6', fill: CO }], 880, 345, m('ef'), { size: 92 });
+    dLater(n, [1, 2], m('ef2'));
+    dStepLine(p, 2, ['Multiply both parts by 30.'], 130, 515, m('s2'), { size: 50 });
+    // (20 × 30) + (6 × 30): the 20 and the 6 come down from above
+    const e = S.e = dLine(p, ['(', { t: '20', fill: CT }, { t: ' × 30', fill: CT }, ')', ' + ', '(', { t: '6', fill: CO }, { t: ' × 30', fill: CO }, ')'], 800, 690, m('p', -.2), { size: 88 });
+    dLater(e, [0, 1], m('p')); dLater(e, [2, 3], m('p1')); dLater(e, [4], m('p2')); dLater(e, [5, 6], m('p3')); dLater(e, [7, 8], m('p4'));
+    dTravel(p, '20', [n.row[0]._px, 345], [e.row[1]._px, 690], m('p', -.6), { size: 88, fromSize: 92, fill: CT, dur: .6, weight: 500, gone: true });
+    dTravel(p, '6', [n.row[2]._px, 345], [e.row[6]._px, 690], m('p3', -.6), { size: 88, fromSize: 92, fill: CO, dur: .6, weight: 500, gone: true });
+  }],
+
+  ['add', 'Multiply, then add', (m) => {
+    const p = panel(0);
+    const L = 470, R = 1130;
+    dLine(p, ['(', { t: '20 × 30', fill: CT }, ')', ' + ', '(', { t: '6 × 30', fill: CO }, ')'], 800, 110, .15, { size: 72 });
+    const part = (x, a, col, bg, t, tc, tf, te, tz, tr, fact, ans, bare) => {
+      dCard(p, x - 290, 170, 580, 400, bg, t);
+      const l = dLine(p, [...a].map(s => ({ t: s, fill: col })), x, 280, t, { size: 88 });
+      // the zeros are covered, the fact is done, the zeros come back
+      const zeros = [...a].map((s, k) => (s === '0' ? k : -1)).filter(k => k >= 0);
+      const notes = zeros.map((k, j) => dCover(l, k, k, tc + j * .25));
+      const f = dLine(p, [{ t: fact, fill: INK }, ' = ', { t: bare, fill: col }], x, 410, tf, { size: 72 });
+      dLater(f, [1, 2], te);
+      notes.forEach(n => dLift(n, tz));
+      const out = dLine(p, [{ t: bare, fill: col }, { t: ans.slice(bare.length), fill: col }], x, 535, te, { size: 96 });
+      dLater(out, [0], tz); dLater(out, [1], tr - .35);
+      dNudge(out.row[1], tr + .1);
+      return out;
+    };
+    const o1 = part(L, ['2', '0', ' × ', '3', '0'], CT, GROUP_BG[0], m('a1'), m('cv1'), m('f1'), m('e1'), m('z1'), m('r1'), '2 × 3', '600', '6');
+    const o2 = part(R, ['6', ' × ', '3', '0'], CO, GROUP_BG[1], m('a2'), m('cv2'), m('f2'), m('e2'), m('z2'), m('r2'), '6 × 3', '180', '18');
+    dStepLine(p, 3, ['Add.'], 130, 745, m('s3'), { size: 60 });
+    const s = dLine(p, [{ t: '600', fill: CT }, ' + ', { t: '180', fill: CO }, ' =  ', { t: '780', fill: TEAL }], 890, 745, m('sum'), { size: 96 });
+    dLater(s, [1], m('su2', -.3)); dLater(s, [2], m('su2')); dLater(s, [3, 4], m('e'));
+    dPill(p, s.row[4]._px, 745 - 33, s.row[4]._w + 50, 112, m('e', .4));
+  }],
+
+  ['mistake', 'Watch out', (m) => {
+    const p = panel(0);
+    dWatchOut(p, .3);
+    const n = dLine(p, [{ t: '2', fill: CT }, '6'], 800, 250, .5, { size: 120 });
+    dNudge(n.row[0], m('two'));
+    dText(p, 'The 2 is worth 20.', 800, 350, m('tw', -.6), { size: 52, fill: INK, weight: 700 });
+    // "Not two." — (2 × 30) with the 2 slashed; "multiply both parts" — the right line; "Do not leave out the six."
+    const bad1 = dBad(p, ['(', { t: '2', fill: WRONG }, ' × 30) + (6 × 30)'], 800, 475, m('n1'), { size: 64 });
+    dSlash(p, bad1.row[1]._px, 475 - 23, bad1.row[1]._w + 26, 66, m('n1', .5));
+    const ok = dGood(p, ['(', { t: '20', fill: CT }, ' × 30)', ' + (', { t: '6', fill: CO }, ' × 30)'], 800, 610, m('b'), m('both', 1.6), { size: 64 });
+    dNudge(ok.row[1], m('both', .1)); dNudge(ok.row[4], m('both', .7));
+    // "Do not forget to multiply the six by thirty." — the 6 is there, its × 30 is not: an empty box, then the × 30 drops in
+    const bad2 = dBad(p, ['(20 × 30) + (', { t: '6', fill: CO }, { t: ' × 30 ', fill: WRONG }, ')'], 800, 745, m('n2'), { size: 64 });
+    const x30 = bad2.row[2], gap = mk('rect', { x: x30._px - x30._w / 2 + 6, y: 745 - 60, width: x30._w - 12, height: 80, rx: 10, fill: 'none', stroke: WRONG, 'stroke-width': 5, 'stroke-dasharray': '11 8' }, p);
+    put(gap, { o: 0 }); show(gap, m('n2', .5), .4); dNudge(bad2.row[1], m('six'));
+    dLater(bad2, [2], m('th', .1)); dNudge(x30, m('th', .5));
+    dNote(p, 'Multiply the 6 by 30.', 800, 850, m('n2', .3));
+  }, { minDur: 13.6 }],
+
+  ['wrap', 'Remember', rememberBeat([['Break apart the number.', 'w1'], ['Multiply both parts.', 'w2'], ['Add.', 'w3']])],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>
